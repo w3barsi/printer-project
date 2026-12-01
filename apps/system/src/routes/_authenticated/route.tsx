@@ -52,7 +52,8 @@ export function AnimatedLoading() {
 
 function RouteComponent() {
   return (
-    <SidebarProvider>
+    // Desktop sidebar is always open; mobile still opens it as a sheet.
+    <SidebarProvider open onOpenChange={() => {}}>
       <AppSidebar />
       <SidebarInset>
         <PrinterModeHandler />
@@ -61,7 +62,7 @@ function RouteComponent() {
           <Container className="flex h-16 items-center justify-center">
             <header className="mx-auto flex w-full shrink-0 items-center justify-between">
               <div className="flex items-center gap-2">
-                <SidebarTrigger className="-ml-1 size-9" />
+                <SidebarTrigger className="-ml-1 size-9 md:hidden" />
                 <Separator orientation="vertical" className="mr-2 md:hidden" />
                 <MainBreadcrumbs />
               </div>
