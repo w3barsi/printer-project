@@ -14,7 +14,6 @@ import * as React from "react";
 import { MainNavGroup } from "@/components/sidebar/group-nav-main";
 import { NavUser } from "@/components/sidebar/nav-user";
 
-import { PrinterButton } from "../printer/printer-button";
 import { AdminSidebarGroup } from "./group-admin-sidebar";
 import { RecentJobOrdersGroup } from "./group-jo-sidebar";
 
@@ -44,7 +43,6 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         <AdminSidebarGroup />
       </SidebarContent>
       <SidebarFooter>
-        <PrinterButton />
         <NavUser />
       </SidebarFooter>
     </Sidebar>
