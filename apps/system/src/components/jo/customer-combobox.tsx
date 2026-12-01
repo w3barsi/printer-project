@@ -186,18 +186,20 @@ export function CustomerCombobox({
                 key={option.kind === "customer" ? option._id : `create:${option.name}`}
                 value={option}
               >
-                {option.kind === "create" && <PlusIcon />}
-                <div className="min-w-0">
-                  <p className="truncate">
-                    {option.kind === "create"
-                      ? `Create customer "${option.name}"`
-                      : option.name}
-                  </p>
-                  {option.kind === "customer" && option.handler && (
-                    <p className="truncate text-xs text-muted-foreground">
-                      Handler: {option.handler}
+                <div className="flex items-center gap-2">
+                  {option.kind === "create" && <PlusIcon />}
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate">
+                      {option.kind === "create"
+                        ? `Create customer "${option.name}"`
+                        : option.name}
                     </p>
-                  )}
+                    {option.kind === "customer" && option.handler && (
+                      <p className="truncate text-xs text-muted-foreground">
+                        Handler: {option.handler}
+                      </p>
+                    )}
+                  </div>
                 </div>
               </ComboboxItem>
             )}
